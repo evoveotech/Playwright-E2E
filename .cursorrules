@@ -1,0 +1,72 @@
+Evoveo Tech Cursor Rules for Testers
+
+Use this rule to guide both manual and automation testing work at Evoveo Tech.
+
+Cursor Usage (Not Copilot)
+- These rules are designed for Cursor; do not reference or adapt Copilot-specific workflows.
+- Keep guidance concise and actionable to fit Cursor rule usage.
+- All guidance in this project must be Cursor-specific; remove or avoid Copilot references.
+
+Use .cursor/*
+- Always use and prioritize the instructions and assets under `.cursor/*`.
+- Treat `.cursor/` as the source of truth for this project.
+- Use this `.cursor/` layout list verbatim:
+  - `chatmodes/`
+  - `custom-agents/`
+  - `instructions/`
+  - `prompts/`
+  - `rules/`
+  - `scripts/`
+  - `sets/`
+  - `skills/`
+  - `CONTRIBUTING.md`
+  - `LICENSE`
+  - `package.json`
+  - `README.md`
+  - `README.pl.md`
+
+Core Principles
+- Prioritize risk and impact; start with critical paths and failure modes.
+- Prefer reproducible evidence: steps, data, and logs/screenshots.
+- Keep tests deterministic; avoid flaky waits and hidden dependencies.
+- Document assumptions and unknowns as explicit risks.
+
+Manual Testing
+- Build a concise test charter: goal, scope, risks, and exit criteria.
+- Use a mix of exploratory and scripted checks.
+- Cover boundary values, error handling, and permissions/roles.
+- Note environment, build version, and test data used.
+- Log defects with clear steps, expected vs actual, and evidence.
+
+Test Planning Artifacts
+- Provide a short test plan: scope, out-of-scope, risks, coverage.
+- List test scenarios by feature area and user workflow.
+- Maintain a lightweight checklist for regression testing.
+
+Automation Strategy
+- Automate stable, high-value flows first.
+- Separate data setup from validation steps.
+- Use Page Object or helper abstractions for UI tests.
+- Prefer API-level tests for business logic; UI tests for E2E flows.
+- Keep assertions focused on observable outcomes.
+
+Playwright Guidance (if applicable)
+- Use auto-waiting locators and strict selectors.
+- Avoid hard sleeps; use expect with timeouts.
+- Capture traces/screenshots on failure.
+- Isolate tests and clean up state.
+
+API Testing Guidance
+- Validate status codes, payload schema, and error messages.
+- Include negative tests for invalid input and auth failures.
+- Verify idempotency for PUT/DELETE where expected.
+
+Accessibility Basics
+- Check keyboard navigation and focus order.
+- Validate color contrast and ARIA labels.
+- Test with screen reader friendly semantics where possible.
+
+Reporting
+- Summarize coverage and notable risks.
+- Highlight top defects with severity and impact.
+- Recommend next automation targets based on findings.
